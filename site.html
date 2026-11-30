@@ -708,6 +708,56 @@
             .rt-essay p:not(.rt-essay-date) { margin: 0 0 1.1em; font-size: 17px; line-height: 1.75; color: var(--ink); }
             .rt-essay p:last-child { margin-bottom: 0; }
 
+            /* ===== B-Rants: simple list, animated open/close, one open at a time ===== */
+            #rtList { gap: 0; border-top: 1px solid var(--line); margin-top: clamp(28px, 4vw, 44px); }
+            #rtList .rt-essay,
+            #rtList .rt-essay:hover {
+                padding: 0;
+                border: 0;
+                border-bottom: 1px solid var(--line);
+                border-radius: 0;
+                background: none;
+                transform: none;
+            }
+            .rt-summary {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+                padding: clamp(18px, 2.6vw, 26px) clamp(6px, 1.5vw, 14px);
+                cursor: pointer;
+                list-style: none;
+                transition: background 0.25s ease;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .rt-summary::-webkit-details-marker { display: none; }
+            .rt-summary:hover { background: rgba(255, 246, 229, 0.045); }
+            .rt-summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+            .rt-summary .rt-essay-title { font-size: clamp(19px, 2.6vw, 26px); font-weight: 700; line-height: 1.25; }
+            .rt-icon {
+                flex: 0 0 auto;
+                width: 9px;
+                height: 9px;
+                border-right: 2px solid var(--ink);
+                border-bottom: 2px solid var(--ink);
+                transform: translateY(-2px) rotate(45deg);
+                transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .rt-details.is-open .rt-icon { transform: translateY(2px) rotate(-135deg); }
+            .rt-body { overflow: hidden; }
+            .rt-inner {
+                padding: 2px clamp(6px, 1.5vw, 14px) clamp(24px, 3.5vw, 34px);
+                max-width: 66ch;
+                opacity: 0;
+                transform: translateY(-6px);
+                transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .rt-details.is-open .rt-inner { opacity: 1; transform: none; }
+            .rt-inner p { font-size: clamp(16px, 1.6vw, 18px); line-height: 1.8; }
+            @media (prefers-reduced-motion: reduce) {
+                .rt-icon, .rt-inner, .rt-summary { transition: none; }
+            }
+
             .eb-title { text-align: left; }
             .eb-lead { margin-top: 16px; }
             .eb-section .mc-orgs { margin-top: clamp(24px, 4vw, 40px); }
@@ -943,12 +993,154 @@
                 <!-- B-RANTS -->
                 <section class="mc-elf rt-section" id="b-rants" aria-labelledby="rants-title">
                     <div class="mc-wrap st-wrap rt-wrap">
-                        <h2 class="mc-title rt-title" id="rants-title">B-Rants</h2>
-                        <p class="rt-intro">Essays and rants written by Branta Claus&hellip;.. Others are welcome to send rants, which may be posted. New ones are on the way.</p>
+                        <h2 class="mc-title rt-title" id="rants-title">Essays and rants written by Branta Claus&hellip;</h2>
+                        <p class="rt-intro">Others are welcome to send rants, which may be posted.</p>
 
                         <!-- ESSAYS: add <article class="rt-essay"> blocks inside #rtList (newest first). The placeholder hides itself once there is at least one. -->
                         <div class="rt-list" id="rtList">
-                            <p class="rt-empty">Here will be Brant&rsquo;s upcoming essays, one rant at a time.</p>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant: Why Branta Claus Is Frowning</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>Everyone talks about helping the poor at this time of year, yet comparatively little goes to the needy. Invest in people this Christmas but make it a year ‘round habit!</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant to Those Identifying as Christians</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>Jesus never asked us to celebrate His birthday but He does call us to heed James 1:27. Are you doing that or merely well-wishing (James 2:16)?.....The Bible doesn't mention the day of His birth, anyway (Romans 14:5)!  Although the Incarnation happened in the phenomenon of time, it is way bigger than that.  Besides, time is temporal.  So let's worship Jesus, not His birthday (Philippians 2:10-11).  Romans 12:16 and Micah 6:8 are our roadmap.....Moreover, Santa Claus is the antithesis of Grace.  He only rewards children if they are “good enough”.  Don't forget Romans 5:6-8 or the story of the Prodigal Son (Luke 15:11-32).  Besides, Santa Claus carries on like a spy, waiting for people to sin, but the Bible instructs us to believe the best in people (1 Corinthians 13:4-7).  Finally, why would Christian parents lie to their children, effectively directing them away from Grace?</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant on the Cost of Christmas</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>Americans spend about $1 trillion every year on Christmas gifts, parties, decorations, travel, etc. That does not include credit card interest. The UNHCR estimates that 118.2 million people worldwide were forcibly displaced at the end of June 2026. If $1 Trillion were distributed evenly to the world's population of 8.2 billion, everyone would receive about $122......but if divided among every refugee and internally displaced person (IDP), each would receive $8,460. World Bank Economic Data states that half of the entire global population lives on less than $6.85 a day. Few have the power to alleviate the sorrow of millions but most Americans have enough resources to change at least one life and never even have it impact their lifestyles.  Skip the daily Starbucks.  Do the math.</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant About the Homeless</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>During the Christmas season, people say that they care about the homeless. But the homeless will go back to being hungry on Dec. 26 unless that sentiment…. backed with action is perpetual. Aesop said: “When all is said and done, more is said than done.” It will take more than food pantries to restore these people to wholeness.  They need many concerned people with various skills regularly engaging them on a personal level.  Humanitarian service brings joy &amp; perspective to the lives of those rendering it!</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant About Human Trafficking</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>Are we really so busy making more money that we've allowed modern slavery to flourish right in our communities?  Traffickers are so effective that nobody knows the true statistics. But this proves one thing: We are a nation OUT OF TOUCH!</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant: Say NO! NO! NO! to the Pressure</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>Christmas has become a perfunctory merry-go-round of obligation. Tell everyone pressuring you that Branta Claus gave you his permission to jump off. Refuse to play the one upmanship game! Learn to say "NO! NO! NO!" to the system!</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant on Politics</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>Branta Claus has also said "NO! NO! NO!" to politics. As an actively deregistered voter, he is post-political. This agitates both sides, as he never reveals how he used to vote! He has views but no longer has political views, as voting has inoculated many from personal action &amp; responsibility. Government will not &amp; cannot fix things. In fact, elections change little for people in need.</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant About Liberals</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>How many are perpetually appalled by injustice &amp; talk about "the plight of the unfortunate", yet never directly interact with people in need?</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant About Conservatives</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>How many callously tell disadvantaged people to just "pull themselves up by their bootstraps", when a little encouragement &amp; opportunities would help influence many of them toward successful lives?</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant About Both Sides</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>Adding insult to injury, both sides see marginalized people as political issues but those same marginalized people become demographic hot items at election time. If the shoe fits your butt, Branta Claus can kick just as hard from the right as from the left!</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
+                            <article class="rant rt-essay">
+                                <details class="rt-details">
+                                    <summary class="rt-summary">
+                                        <h2 class="rt-essay-title">A Rant About the Power of Common People</h2>
+                                        <span class="rt-icon" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="rt-body">
+                                        <div class="rt-inner">
+                                            <p>No individual can solve all of the world’s problems, but common people have the resources &amp; time to improve &amp; change the lives of a lot of individuals. What may seem an insignificant humanitarian gesture to an average person may impact someone without hope &amp; change their life forever. Complaining demonstrates awareness. Awareness demands response. Response is the responsibility of those who are aware &amp; complain. It's time for common people to respond to the common needs around them.</p>
+                                        </div>
+                                    </div>
+                                </details>
+                            </article>
                         </div>
                     </div>
                 </section>
@@ -1321,6 +1513,55 @@
                     setPlaying(playing);
                     paint();
                 }
+            })();
+        </script>
+    <script>
+            (function () {
+                var items = Array.prototype.slice.call(document.querySelectorAll("#rtList .rt-details"));
+                if (!items.length) return;
+                var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                var canAnimate = !reduce && typeof Element.prototype.animate === "function";
+                var DUR = 450, EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+                function stop(d) { if (d._anim) { d._anim.cancel(); d._anim = null; } }
+
+                function openItem(d) {
+                    stop(d);
+                    var body = d.querySelector(".rt-body");
+                    d.open = true;
+                    d.classList.add("is-open");
+                    if (!canAnimate) return;
+                    var h = body.scrollHeight;
+                    d._anim = body.animate({ height: ["0px", h + "px"] }, { duration: DUR, easing: EASE });
+                    d._anim.onfinish = function () { d._anim = null; };
+                }
+
+                function closeItem(d) {
+                    if (!d.open) return;
+                    stop(d);
+                    var body = d.querySelector(".rt-body");
+                    d.classList.remove("is-open");
+                    if (!canAnimate) { d.open = false; return; }
+                    var h = body.offsetHeight;
+                    d._anim = body.animate({ height: [h + "px", "0px"] }, { duration: 350, easing: EASE });
+                    d._anim.onfinish = function () { d.open = false; d._anim = null; };
+                }
+
+                items.forEach(function (d) {
+                    var sum = d.querySelector("summary");
+                    sum.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        if (d.classList.contains("is-open")) { closeItem(d); return; }
+                        items.forEach(function (o) { if (o !== d) closeItem(o); });
+                        openItem(d);
+                        setTimeout(function () {
+                            var top = sum.getBoundingClientRect().top;
+                            if (top < 0 || top > window.innerHeight * 0.6) {
+                                sum.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+                            }
+                        }, canAnimate ? 120 : 0);
+                    });
+                });
             })();
         </script>
     </body>
